@@ -164,7 +164,11 @@ def main():
         install_dependencies()
         create_directories()
         create_configuration_files()
-        start_application()
+        if "--ci" in sys.argv:
+            print("\nCI mode detected. Skipping application startup.")
+        else:
+            start_application()
+
 
     except KeyboardInterrupt:
         print("\nApplication stopped by user.")
