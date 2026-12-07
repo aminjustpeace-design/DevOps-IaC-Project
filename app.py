@@ -30,7 +30,7 @@ def save_tasks(tasks):
 
 
 # Display the main page
-@app.route("/broken-homepage")
+@app.route("/")
 def index():
     tasks = load_tasks()
     return render_template("index.html", tasks=tasks)
